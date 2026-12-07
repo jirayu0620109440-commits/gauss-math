@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>คณิตศาสตร์ของเกาส์</title>
+<style>
+:root{--bg:#fbfaf7;--fg:#1f2430;--mut:#667085;--card:#fff;--ac:#2f5fd0;--bd:#e3e1da;--hl:#eef3ff;--ok:#1a7f4b;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14161b;--fg:#e8e8ea;--mut:#9aa1ad;--card:#1c1f26;--ac:#7ea2ff;--bd:#2d313b;--hl:#1f2740;--ok:#5fd193}}
+:root[data-theme="dark"]{--bg:#14161b;--fg:#e8e8ea;--mut:#9aa1ad;--card:#1c1f26;--ac:#7ea2ff;--bd:#2d313b;--hl:#1f2740;--ok:#5fd193}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.75 "Sarabun","Noto Sans Thai",system-ui,sans-serif}
+header{padding:28px 20px 8px;max-width:860px;margin:auto}
+h1{margin:0;font-size:1.7rem}header p{color:var(--mut);margin:6px 0 0}
+nav{display:flex;gap:8px;overflow-x:auto;padding:14px 20px;max-width:860px;margin:auto}
+nav a{flex:none;padding:6px 12px;border:1px solid var(--bd);border-radius:999px;color:var(--fg);text-decoration:none;background:var(--card);font-size:.92rem}
+nav a.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+main{max-width:860px;margin:auto;padding:0 20px 48px}
+section{display:none}section.on{display:block}
+h2{font-size:1.4rem;margin:.4em 0 .2em}
+.sub{color:var(--mut);margin:0 0 14px}
+.box{border:1px solid var(--bd);background:var(--card);border-radius:12px;padding:12px 16px;margin:12px 0}
+.box b.t{display:block;font-size:.8rem;letter-spacing:.04em;color:var(--ac);margin-bottom:2px}
+.thm{background:var(--hl)}.ex b.t{color:var(--ok)}
+.m{font-family:"Cambria Math","STIX Two Math",Georgia,serif;font-size:1.08em;overflow-x:auto;display:block;padding:4px 0}
+.c{text-align:center}
+.pn{display:flex;justify-content:space-between;margin-top:20px}
+button,input{font:inherit;padding:6px 12px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--fg)}
+button{cursor:pointer;background:var(--ac);color:#fff;border-color:var(--ac)}
+input{width:110px}.out{margin-top:8px;color:var(--ok);font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:.92rem}td,th{border-bottom:1px solid var(--bd);padding:4px 8px;text-align:right}
+.w{overflow-x:auto}
+details{border:1px solid var(--bd);background:var(--card);border-radius:12px;padding:10px 16px;margin:10px 0}
+summary{cursor:pointer;font-weight:600}
+details[open] summary{margin-bottom:6px}
+details .sol{border-top:1px dashed var(--bd);padding-top:6px}
+</style></head><body>
+<header><h1>คณิตศาสตร์ของเกาส์</h1><p>บทนิยาม ทฤษฎีบท และตัวอย่าง เลือกหัวข้อด้านล่างได้เลย</p></header>
+<nav id="nav"></nav>
+<main>
+
+<section id="t1"><h2>1. ทฤษฎีบทมูลฐานของพีชคณิต</h2><p class="sub">Fundamental Theorem of Algebra (วิทยานิพนธ์ของเกาส์ ปี 1799)</p>
+<div class="box"><b class="t">บทนิยาม</b>พหุนามตัวแปรเดียว <span class="m">p(x) = aₙxⁿ + … + a₁x + a₀</span> (aₙ ≠ 0, n ≥ 1) ราก คือค่า z ที่ทำให้ p(z) = 0</div>
+<div class="box thm"><b class="t">ทฤษฎีบท</b>พหุนามสัมประสิทธิ์เชิงซ้อนที่ไม่ใช่ค่าคงที่ทุกตัว มีรากอย่างน้อยหนึ่งตัวใน ℂ</div>
+<div class="box"><b class="t">ผลที่ตามมา</b>พหุนามดีกรี n มีรากครบ n ตัวใน ℂ เมื่อนับซ้ำตามภาวะรากซ้ำ และแยกได้เป็น <span class="m">aₙ(x − z₁)(x − z₂)…(x − zₙ)</span></div>
+<div class="box ex"><b class="t">ตัวอย่าง 1</b>x² + 1 = 0 มีราก x = i และ x = −i</div>
+<div class="box ex"><b class="t">ตัวอย่าง 2</b><span class="m">x³ − 1 = (x − 1)(x² + x + 1)</span> รากคือ 1 และ (−1 ± i√3)/2 รวม 3 ตัวพอดี</div>
+<div class="box ex"><b class="t">ตัวอย่าง 3</b>(x − 2)²(x + 1) ดีกรี 3 มีราก 2 (ซ้ำ 2 ครั้ง) และ −1 นับได้ 3 ตัว</div>
+</section>
+
+<section id="t2"><h2>2. กฎส่วนกลับกำลังสอง</h2><p class="sub">Quadratic Reciprocity ("ทฤษฎีบททอง" ของเกาส์ พิสูจน์ไว้ 8 แบบ)</p>
+<div class="box"><b class="t">บทนิยาม</b>a เป็น quadratic residue mod p ถ้ามี x ที่ x² ≡ a (mod p) สัญลักษณ์เลฌ็องดร์ (a/p) = 1 ถ้าเป็น QR, = −1 ถ้าไม่เป็น, = 0 ถ้า p | a</div>
+<div class="box thm"><b class="t">ทฤษฎีบท</b>ให้ p, q เป็นจำนวนเฉพาะคี่ต่างกัน
+<span class="m c">(p/q)(q/p) = (−1)^[(p−1)/2 · (q−1)/2]</span>
+กล่าวคือ ถ้า p หรือ q ตัวใดตัวหนึ่ง ≡ 1 (mod 4) ได้ (p/q) = (q/p) แต่ถ้าทั้งคู่ ≡ 3 (mod 4) ได้ (p/q) = −(q/p)</div>
+<div class="box"><b class="t">ส่วนเสริม</b><span class="m">(−1/p) = (−1)^[(p−1)/2]</span> และ <span class="m">(2/p) = (−1)^[(p²−1)/8]</span> (2 เป็น QR ก็ต่อเมื่อ p ≡ ±1 mod 8)</div>
+<div class="box ex"><b class="t">ตัวอย่าง 1</b>5 เป็น QR mod 11 หรือไม่ เนื่องจาก 5 ≡ 1 (mod 4) จึงได้ (5/11) = (11/5) = (1/5) = 1 ตรวจสอบ: 4² = 16 ≡ 5 (mod 11) ✓</div>
+<div class="box ex"><b class="t">ตัวอย่าง 2</b>3 กับ 7 ต่างก็ ≡ 3 (mod 4) จึงได้ (3/7) = −(7/3) = −(1/3) = −1 แปลว่า 3 ไม่เป็น QR mod 7</div>
+</section>
+
+<section id="t3"><h2>3. Disquisitiones Arithmeticae</h2><p class="sub">หนังสือทฤษฎีจำนวนเล่มสำคัญ ตีพิมพ์ปี 1801</p>
+<div class="box"><b class="t">บทนิยาม (การสอดคล้อง)</b><span class="m">a ≡ b (mod n)</span> หมายถึง n หาร (a − b) ลงตัว เกาส์เป็นผู้นำสัญกรณ์นี้มาใช้</div>
+<div class="box thm"><b class="t">ทฤษฎีบท (สมการเชิงเส้น)</b>ax ≡ b (mod n) มีคำตอบ ก็ต่อเมื่อ gcd(a, n) หาร b ลงตัว และถ้า gcd(a, n) = 1 จะมีคำตอบเดียวโมดูโล n</div>
+<div class="box thm"><b class="t">ทฤษฎีบทเศษเหลือของจีน</b>ถ้า m, n ไม่มีตัวหารร่วม ระบบ x ≡ a (mod m), x ≡ b (mod n) มีคำตอบเดียวโมดูโล mn</div>
+<div class="box thm"><b class="t">ทฤษฎีบทเล็กของแฟร์มา</b>ถ้า p เป็นจำนวนเฉพาะและ p ∤ a แล้ว <span class="m">a^(p−1) ≡ 1 (mod p)</span></div>
+<div class="box ex"><b class="t">ตัวอย่าง 1</b>แก้ 3x ≡ 4 (mod 7) ตัวผกผันของ 3 คือ 5 (เพราะ 15 ≡ 1) ได้ x ≡ 20 ≡ 6 ตรวจ: 3·6 = 18 ≡ 4 ✓</div>
+<div class="box ex"><b class="t">ตัวอย่าง 2</b>2¹⁰ mod 11 = 1024 mod 11 = 1 ตรงกับแฟร์มา</div>
+<div class="box ex"><b class="t">ตัวอย่าง 3</b>x ≡ 2 (mod 3), x ≡ 3 (mod 5) ได้ x ≡ 8 (mod 15)</div>
+</section>
+
+<section id="t4"><h2>4. การสร้างรูปหลายเหลี่ยมด้านเท่า</h2><p class="sub">เกาส์สร้างรูป 17 เหลี่ยมด้วยไม้บรรทัดและวงเวียนได้ตอนอายุ 19 ปี (1796)</p>
+<div class="box"><b class="t">บทนิยาม</b>จำนวนเฉพาะแฟร์มา คือจำนวนเฉพาะรูป <span class="m">Fₘ = 2^(2^m) + 1</span> ที่ทราบแล้วมี 3, 5, 17, 257, 65537</div>
+<div class="box thm"><b class="t">ทฤษฎีบทเกาส์–วานต์เซล</b>รูป n เหลี่ยมด้านเท่ามุมเท่าสร้างได้ด้วยไม้บรรทัดและวงเวียน ก็ต่อเมื่อ <span class="m">n = 2ᵏ · p₁p₂…pₘ</span> เมื่อ pᵢ เป็นจำนวนเฉพาะแฟร์มาที่ต่างกัน (เกาส์พิสูจน์ส่วนที่ว่า "ถ้า" วานต์เซลพิสูจน์ส่วน "ก็ต่อเมื่อ" ภายหลัง)</div>
+<div class="box ex"><b class="t">ตัวอย่าง</b>17 เหลี่ยมสร้างได้ (17 เป็นจำนวนเฉพาะแฟร์มา) 15 = 3·5 สร้างได้ 12 = 2²·3 สร้างได้ 7 เหลี่ยมสร้างไม่ได้ 9 = 3² สร้างไม่ได้ (3 ซ้ำ)</div>
+<div class="box"><b class="t">ลองเอง</b>ใส่ n (3 ถึง 100000): <input id="pn" type="number" min="3" value="17"> <button onclick="chkPoly()">ตรวจสอบ</button><div class="out" id="po"></div></div>
+</section>
+
+<section id="t5"><h2>5. Theorema Egregium</h2><p class="sub">"ทฤษฎีบทอันยอดเยี่ยม" ปี 1827 รากฐานของเรขาคณิตเชิงอนุพันธ์</p>
+<div class="box"><b class="t">บทนิยาม</b>ที่จุดหนึ่งบนผิว ความโค้งหลัก κ₁ และ κ₂ คือความโค้งสูงสุดและต่ำสุดของเส้นโค้งที่เกิดจากการตัดผิวด้วยระนาบ ความโค้งเกาส์ <span class="m">K = κ₁ · κ₂</span></div>
+<div class="box thm"><b class="t">ทฤษฎีบท</b>ความโค้งเกาส์เป็นสมบัติภายใน (intrinsic) ของผิว คำนวณได้จากการวัดระยะทางบนผิวเท่านั้น จึงไม่เปลี่ยนเมื่อดัดผิวโดยไม่ยืดและไม่ฉีก</div>
+<div class="box ex"><b class="t">ตัวอย่าง 1</b>ทรงกลมรัศมี R มี κ₁ = κ₂ = 1/R จึง K = 1/R² (บวก)</div>
+<div class="box ex"><b class="t">ตัวอย่าง 2</b>ทรงกระบอกมี κ₁ = 1/R, κ₂ = 0 ได้ K = 0 เหมือนระนาบ จึงคลี่ออกเป็นแผ่นเรียบได้</div>
+<div class="box ex"><b class="t">ผลในชีวิตจริง</b>ทรงกลมมี K ≠ 0 จึงคลี่เป็นแผนที่แบนโดยไม่บิดเบือนไม่ได้ ไม่ว่าจะฉายแบบใด เปลือกส้มจึงฉีกขาดเมื่อกดให้แบน</div>
+</section>
+
+<section id="t6"><h2>6. ทฤษฎีบทเกาส์–บอนเนต์</h2><p class="sub">เชื่อมความโค้ง (เรขาคณิต) กับรูปร่างโดยรวม (โทโพโลยี)</p>
+<div class="box"><b class="t">บทนิยาม</b>ลักษณะออยเลอร์ <span class="m">χ = V − E + F</span> สำหรับผิวปิดที่มี g รู (genus g) จะได้ <span class="m">χ = 2 − 2g</span></div>
+<div class="box thm"><b class="t">ทฤษฎีบท</b>สำหรับผิวเรียบปิดกะทัดรัด M <span class="m c">∬ K dA = 2π · χ(M)</span> ความโค้งรวมขึ้นกับรูปร่างเชิงโทโพโลยีเท่านั้น ไม่ขึ้นกับการบีบหรือยืดผิว</div>
+<div class="box ex"><b class="t">ตัวอย่าง 1 (ทรงกลม)</b>K = 1/R², พื้นที่ 4πR² ความโค้งรวม = 4π = 2π · 2 และ χ = 2 ✓</div>
+<div class="box ex"><b class="t">ตัวอย่าง 2 (ทอรัส)</b>g = 1 ได้ χ = 0 ความโค้งรวม = 0 (ส่วนนอกโค้งบวก ส่วนในโค้งลบ หักล้างกันพอดี)</div>
+<div class="box ex"><b class="t">ตัวอย่าง 3 (สามเหลี่ยมบนทรงกลม)</b>สามเหลี่ยมที่มีมุมฉากสามมุม (หนึ่งในแปดของทรงกลม) ผลรวมมุม = 3π/2 และ π + ∬K dA = π + (1/R²)(πR²/2) = 3π/2 ✓ ผลรวมมุมจึงเกิน π</div>
+</section>
+
+<section id="t7"><h2>7. ทฤษฎีบทจำนวนเฉพาะ</h2><p class="sub">เกาส์เดาไว้ตอนอายุประมาณ 15 ปี พิสูจน์ได้ใน ค.ศ. 1896</p>
+<div class="box"><b class="t">บทนิยาม</b>π(x) คือจำนวนจำนวนเฉพาะที่ ≤ x และ <span class="m">Li(x) = ∫₂ˣ dt / ln t</span></div>
+<div class="box thm"><b class="t">ทฤษฎีบท</b><span class="m c">lim (x→∞) π(x) / (x / ln x) = 1</span> หรือเขียนว่า π(x) ~ x / ln x เกาส์พบว่า Li(x) ประมาณ π(x) ได้แม่นกว่า ฮาดามาร์ดและเดอ ลา วัลเล ปุสแซ็ง พิสูจน์แยกกันได้ในปี 1896</div>
+<div class="box ex"><b class="t">ตัวอย่าง</b><div class="w"><table><tr><th>x</th><th>π(x)</th><th>x / ln x</th></tr>
+<tr><td>100</td><td>25</td><td>21.7</td></tr><tr><td>1,000</td><td>168</td><td>144.8</td></tr><tr><td>1,000,000</td><td>78,498</td><td>72,382</td></tr></table></div>
+สำหรับ x = 10⁶ ค่า Li(x) ≈ 78,627 ใกล้ 78,498 มากกว่า</div>
+<div class="box"><b class="t">ลองเอง</b>ใส่ x (2 ถึง 1,000,000): <input id="px" type="number" min="2" max="1000000" value="10000"> <button onclick="calcPi()">คำนวณ</button><div class="out" id="po2"></div></div>
+</section>
+
+<section id="t8"><h2>8. Gauss’s Lemma</h2><p class="sub">เครื่องมือตัดสิน quadratic residue และเลมมาของพหุนาม พร้อมโจทย์และเฉลย</p>
+<div class="box"><b class="t">บทนิยาม</b>ให้ p เป็นจำนวนเฉพาะคี่ และ p ∤ a พิจารณาเศษของ <span class="m">a, 2a, 3a, …, ((p−1)/2)·a (mod p)</span> ให้ n = จำนวนเศษที่ <b>มากกว่า p/2</b></div>
+<div class="box thm"><b class="t">ทฤษฎีบท (ฉบับทฤษฎีจำนวน)</b><span class="m c">(a/p) = (−1)ⁿ</span>ถ้า n เป็นเลขคู่ a เป็น QR mod p ถ้า n เป็นเลขคี่ a ไม่เป็น QR</div>
+<div class="box thm"><b class="t">ทฤษฎีบท (ฉบับพีชคณิต)</b>พหุนามสัมประสิทธิ์เต็มที่ primitive (ห.ร.ม. ของสัมประสิทธิ์ = 1) ถ้าแยกตัวประกอบได้ใน ℚ[x] ก็แยกได้ใน ℤ[x] และผลคูณของพหุนาม primitive สองตัวยังเป็น primitive</div>
+<div class="box"><b class="t">ลองเอง</b>a = <input id="ga" type="number" value="5"> p = <input id="gp" type="number" value="11"> <button onclick="gaussLemma()">คำนวณ</button><div class="out" id="go"></div></div>
+<h2 style="font-size:1.15rem;margin-top:22px">โจทย์และเฉลย (กดเพื่อดูเฉลย)</h2>
+<details><summary>โจทย์ 1: ใช้ Gauss’s Lemma ตรวจว่า 5 เป็น QR mod 11 หรือไม่</summary><div class="sol">เศษของ 5·k สำหรับ k = 1 ถึง 5 คือ 5, 10, 4, 9, 3 (เพราะ 15 ≡ 4, 20 ≡ 9, 25 ≡ 3) ค่า p/2 = 5.5 เศษที่มากกว่า 5.5 คือ 10 และ 9 ดังนั้น n = 2 ได้ (5/11) = (−1)² = 1 <b>5 เป็น QR</b> ตรวจ: 4² = 16 ≡ 5 ✓</div></details>
+<details><summary>โจทย์ 2: 3 เป็น QR mod 13 หรือไม่</summary><div class="sol">เศษของ 3·k สำหรับ k = 1 ถึง 6 คือ 3, 6, 9, 12, 2, 5 ค่า p/2 = 6.5 เศษที่มากกว่า 6.5 คือ 9 และ 12 จึง n = 2 ได้ (3/13) = 1 <b>3 เป็น QR</b> ตรวจ: 4² = 16 ≡ 3 ✓</div></details>
+<details><summary>โจทย์ 3: 7 เป็น QR mod 11 หรือไม่</summary><div class="sol">เศษของ 7·k สำหรับ k = 1 ถึง 5 คือ 7, 3, 10, 6, 2 เศษที่มากกว่า 5.5 คือ 7, 10, 6 จึง n = 3 ได้ (7/11) = (−1)³ = −1 <b>7 ไม่เป็น QR</b> ตรวจ: กำลังสองโมดูโล 11 ได้ 1, 4, 9, 5, 3 ไม่มี 7 ✓</div></details>
+<details><summary>โจทย์ 4: ใช้ Gauss’s Lemma หา (2/7) และอธิบายว่าตรงกับส่วนเสริมของกฎส่วนกลับอย่างไร</summary><div class="sol">เศษของ 2·k สำหรับ k = 1 ถึง 3 คือ 2, 4, 6 เศษที่มากกว่า 3.5 คือ 4 และ 6 จึง n = 2 ได้ (2/7) = 1 <b>2 เป็น QR mod 7</b> ตรวจ: 3² = 9 ≡ 2 ✓ ตรงกับส่วนเสริมที่ว่า 2 เป็น QR ก็ต่อเมื่อ p ≡ ±1 (mod 8) เพราะ 7 ≡ −1 (mod 8)</div></details>
+<details><summary>โจทย์ 5: แสดงว่า x³ + x + 1 ไม่สามารถแยกตัวประกอบใน ℚ[x] ได้</summary><div class="sol">พหุนามนี้ primitive และมีดีกรี 3 ถ้าแยกได้ ต้องมีตัวประกอบดีกรี 1 คือมีรากตรรกยะ โดย Gauss’s Lemma ตัวประกอบนั้นอยู่ใน ℤ[x] ได้ ราก (ถ้ามี) จึงเป็นจำนวนเต็มที่หาร 1 ลงตัว คือ ±1 ตรวจ: f(1) = 3 และ f(−1) = −1 ไม่เป็นศูนย์ จึงไม่มีรากตรรกยะ <b>x³ + x + 1 irreducible ใน ℚ[x]</b></div></details>
+<details><summary>โจทย์ 6: ตรวจว่า (2x + 3)(4x + 5) เป็นพหุนาม primitive หรือไม่</summary><div class="sol">ทั้ง 2x + 3 และ 4x + 5 เป็น primitive (ห.ร.ม. = 1) ผลคูณคือ 8x² + 22x + 15 ห.ร.ม.(8, 22, 15) = 1 <b>จึงเป็น primitive</b> ตรงกับทฤษฎีบทว่าผลคูณของ primitive สองตัวยัง primitive</div></details>
+</section>
+
+<div class="pn"><button id="pv">ก่อนหน้า</button><button id="nx">ถัดไป</button></div>
+</main>
+<script>
+var T=["มูลฐานพีชคณิต","ส่วนกลับกำลังสอง","Disquisitiones","รูปหลายเหลี่ยม","Egregium","เกาส์–บอนเนต์","จำนวนเฉพาะ","Gauss’s Lemma"];
+var nav=document.getElementById("nav"),cur=1;
+T.forEach(function(t,i){var a=document.createElement("a");a.href="#t"+(i+1);a.textContent=(i+1)+". "+t;nav.appendChild(a)});
+function show(){
+  var m=/^#t([1-8])$/.exec(location.hash);cur=m?+m[1]:1;
+  for(var i=1;i<=8;i++){document.getElementById("t"+i).classList.toggle("on",i===cur);nav.children[i-1].classList.toggle("on",i===cur)}
+  document.getElementById("pv").style.visibility=cur>1?"visible":"hidden";
+  document.getElementById("nx").style.visibility=cur<8?"visible":"hidden";
+  nav.children[cur-1].scrollIntoView({inline:"center",block:"nearest"});window.scrollTo(0,0);
+}
+document.getElementById("pv").onclick=function(){location.hash="t"+(cur-1)};
+document.getElementById("nx").onclick=function(){location.hash="t"+(cur+1)};
+window.addEventListener("hashchange",show);show();
+function isP(n){if(n<2)return false;for(var i=2;i*i<=n;i++)if(n%i===0)return false;return true}
+function chkPoly(){
+  var n=parseInt(document.getElementById("pn").value),o=document.getElementById("po");
+  if(!(n>=3&&n<=100000)){o.textContent="ใส่ค่า 3 ถึง 100000";return}
+  var m=n;while(m%2===0)m/=2;
+  var f=[3,5,17,257,65537],used=[],ok=true;
+  for(var p=3;p<=m;p+=2){if(m%p===0){var c=0;while(m%p===0){m/=p;c++}
+    if(c>1||f.indexOf(p)<0)ok=false;else used.push(p)}}
+  o.textContent=ok?"n = "+n+" สร้างได้ด้วยไม้บรรทัดและวงเวียน":"n = "+n+" สร้างไม่ได้";
+}
+function gaussLemma(){
+  var a=parseInt(document.getElementById("ga").value),p=parseInt(document.getElementById("gp").value),o=document.getElementById("go");
+  if(!(p>=3&&p<=100000)||!isP(p)||p%2===0||isNaN(a)){o.textContent="p ต้องเป็นจำนวนเฉพาะคี่ (3 ถึง 100000) และ a เป็นจำนวนเต็ม";return}
+  a=((a%p)+p)%p;if(a===0){o.textContent="p หาร a ลงตัว ใช้เลมมาไม่ได้";return}
+  var r=[],n=0;
+  for(var k=1;k<=(p-1)/2;k++){var v=(a*k)%p;r.push(v);if(2*v>p)n++}
+  o.textContent="เศษ: "+r.join(", ")+"  |  n = "+n+"  |  (a/p) = "+(n%2?"−1":"1");
+}
+function calcPi(){
+  var x=parseInt(document.getElementById("px").value),o=document.getElementById("po2");
+  if(!(x>=2&&x<=1000000)){o.textContent="ใส่ค่า 2 ถึง 1,000,000";return}
+  var s=new Uint8Array(x+1),c=0;
+  for(var i=2;i<=x;i++){if(!s[i]){c++;for(var j=i*i;j<=x;j+=i)s[j]=1}}
+  var a=x/Math.log(x);
+  o.textContent="π("+x+") = "+c+"  |  x/ln x ≈ "+a.toFixed(1)+"  |  อัตราส่วน ≈ "+(c/a).toFixed(3);
+}
+</script></body></html>
